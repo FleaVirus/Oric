@@ -172,3 +172,27 @@ cython_debug/
 
 # PyPI configuration file
 .pypirc
+
+# ORIC: this repository holds the writing only.
+# The engine, its tests and its data stay on the local machine.
+*.py
+*.pyw
+*.ipynb
+*.pine
+*.jsonl
+*.db
+*.zip
+*.bundle
+/oric/
+/engine/
+/tests/
+state*.json
+.env
+.env.*
+*.key
+*.pem
+
+# The private vault
+ORIC Vault/
+.obsidian/
+*.canvas
