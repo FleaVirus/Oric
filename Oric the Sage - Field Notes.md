@@ -1,5 +1,7 @@
-# ORIC THE SAGE — Trading.virus
+# Oric the Sage — Field Notes
 ## Mythic–technical prologue for the Oric Quantum Framework
+
+> **Edition note, December 2026.** First published in March 2026 as *Trading.virus*. The text is unchanged, and section 11 explains the old name. It describes the gate as direction only and lets a mode suppress its guards. Both have moved on since. See the [edition note in the README](README.md#edition-note).
 
 **Maintainer:** Stefan Piros (@FleaVirus)
 **Aesthetic:** Steampunk × Fallout × Sacred Geometry
