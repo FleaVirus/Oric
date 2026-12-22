@@ -1,5 +1,7 @@
 # ORIC — In My Own Words
 
+> **Edition note, December 2026.** This text is unchanged since March 2026. It describes the gate as direction only, and that has moved on since. See the [edition note in the README](README.md#edition-note).
+
 *A first-person doctrine shard*
 *Spoken as the residue of six years of stripping assumptions until only the possibility space remained*
 

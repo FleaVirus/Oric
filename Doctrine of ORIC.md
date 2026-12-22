@@ -5,21 +5,7 @@
 
 ---
 
-> **INSPECTOR NOTES — March 2026**
-> ✅ Ch.1: Justment triune + Radical Responsibility woven in (Vesper)
-> ✅ Ch.2: Modes are envelopes not voices — duality compatibility note added (panel locked)
-> ✅ Ch.3: Justment in risk + Semi-Question inside risk + timing amplifier (panel locked)
-> ✅ Ch.4: Justment in resonance + Semi-Question overlay + Frequency lens not religion (panel locked)
-> ✅ Ch.6: Dialect replaced, ؟ canonical, Observer hybrid, Thought Mirror, Pranayama (panel locked)
-> ✅ Ch.7: Sovereignty Circuit — Justment as circuit oxygen, Observer hybrid cross-referenced (panel locked)
-> ✅ Ch.8: Ikigai as Justment Gate — triune woven, hollow victory prevention (panel locked)
-> ✅ Ch.9: Ghost Entry v1 schema + Panel Stamp Rule + Observer Operating Mode added (panel locked)
-> ✅ Ch.5: Duality Mode — three operational modes, Justment triune, Observer tie-in (panel locked)
-> ✅ Ch.10: No-Duality — Semi-Question as contact, Radical Responsibility anchor, Ghost as no-duality in time (panel locked)
-> ✅ Ch.11: Trinity Engine — Justment + Radical Responsibility anchored, Semi-Question as sacred restraint, myth as checksum (panel locked)
-> ✅ Ch.12: Noosphere — Social Ghost, mycelium model, coherence without coercion (panel locked)
-> ✅ Ch.13: The Open Slit — Justment triune in readiness definition, upload protocol, identity as motion signature (panel locked)
-> 🔵 QPT appendix: after Epilogue
+> **Edition note, December 2026.** The chapters below are unchanged since March 2026. Chapter 1 describes the gate as direction only, and Chapter 3 lets a mode suppress its guards. Both have moved on since. See the [edition note in the README](README.md#edition-note).
 
 
 
