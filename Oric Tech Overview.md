@@ -1,335 +1,106 @@
-# ORIC — Pure Technical Overview
-*Developer reference · March 2026*
-*Canonical boundaries: Track A (Engine) · Track C (Observer/Ghost) · Track B (Doctrine)*
+# ORIC • Technical overview
+December 2026 · Design and verification notes for the private v2.70 prototype
 
----
+Can the engine preserve the intended decision when the timing, order or reliability of the evidence changes? That is the maintenance question this guide should help answer. For the historical terminology, read the [edition note](README.md#edition-note).
 
-## 1. System Contract (Read this first)
+**Observed** means reproduced offline or read in the working source. **Required** describes a rule against which the prototype can fail. **Proposed** marks work whose integration remains open. This documentation repository contains no executable engine.
 
-ORIC is not "one bot." It is three tracks that must never impersonate each other.
+## 1. Follow one decision
 
-**Track A — Execution Engine**
-Deterministic trading core: signal intake → decision → orders → risk hygiene → monitoring loop.
+The gate turns bullish. Two pulses arrive in the same direction, one from a fast timeframe and one from a slow one. Later, the receiver gets a retry of the fast one.
 
-**Track C — Observer + Ghost**
-Metacognitive instrumentation:
-- **Thought Mirror** (7 primitives) captures how a moment is metabolized.
-- **Ghost** is the immutable memory spine (append-only).
-Non-executive under all conditions. Cannot place, cancel, or modify trades.
+An **intent** is an order on arrival, before the risk checks and before the exchange. Every intent is an order in its own right. None of them confirms another.
 
-**Track B — Doctrine**
-Human-readable specification (book + docs). Append-only record of the method.
+| Input | Intended interpretation |
+|---|---|
+| Gate | Set direction. With gate trading enabled, also evaluate one buy intent. |
+| First fast pulse | Evaluate its own buy intent. |
+| First slow pulse | Evaluate independently even if the timestamp matches the fast pulse. |
+| Verified retry | Retain the delivery record. Do not generate another intent. |
+| Pulse against the gate | Refuse it. It does not turn the position. |
+| Pulse before the first gate | Refuse it. There is no direction yet to agree with. |
 
-**The canonical operating rule:**
+The expected count is three intents with gate trading enabled. We cannot infer the number of submitted orders or fills from that count. A risk limit can decline an add. A pending entry can leave a later intent unresolved. Treating every receipt as an order would overcount retries. Requiring all timeframes to agree would silently change accumulation into confirmation.
 
-> *Observer may constrain. Human may override. Ghost never executes.*
+**Observed.** v2.70 delivers two of the three. The slow pulse is dropped when its timestamp matches the fast one. A retry of the gate counts as a new order. Pulses against the gate, or before it, are refused as intended.
 
----
+### The three signals
 
-## 2. Core Architecture (Track A)
+1. **Regime** supplies directional context. One selected timeframe supplies the gate.
+2. **Pulse** supplies an opportunity to act. A gate alert can also produce a pulse. A separate timeframe does not need a second pulse as proof.
+3. **Position truth** constrains which actions are possible. A local expectation cannot establish an exchange fill.
 
-### 2.1 Truth Hierarchy (three-signal interface)
+Each meaning has its own job. One alert can carry more than one meaning. The interpretation of Chapter 1 should be challenged if a reviewer cannot trace each action back to its source.
 
-Track A only acts through a strict hierarchy. No signal may do two jobs.
+## 2. Timing and identity
 
-| Signal | Value | Role |
-|--------|-------|------|
-| **Macro Regime (WHY)** | BULLISH / BEARISH | Worldview gate — not an entry signal |
-| **Execution Pulses (WHAT)** | BUY / SELL | Tactical proposals — no authority alone |
-| **Position Truth (REALITY)** | LONG / SHORT / FLAT | Exchange-sourced ground truth — always vetoes inference |
+**Observed.** The recorder retains separate receipts. The indicator's event label combines timeframe with bar opening time. It omits instrument and source. The v2.70 order path can suppress distinct pulses with the same side and bar. A repeated gate can add exposure. A delayed older gate can overwrite a newer direction. After a restart the gate is forgotten, so every pulse is refused until the next gate alert, or until someone sets the gate by hand. The memory of earlier alerts is gone as well, so a retry after a restart counts again.
 
-> **Reality overrides belief. Always.**
+**Required.** Retain source, instrument, timeframe, event identity, side and original timing evidence. Compare content within its source and instrument. A conflicting side under an existing identity warrants investigation. A duplicate delivery and two simultaneous opportunities must remain distinguishable after restart.
 
-Until the macro regime is known, ORIC waits. Waiting is discipline, not inactivity.
+Bar open, bar close, send time and receipt time answer different questions. Two candles of different length can close together despite opening at different times. Record whether the close was supplied or estimated.
 
-### 2.2 Symbol isolation
+**Proposed.** Test gate-first evaluation for a shared decision time. Measure latency before setting any delay. Keep protective actions outside any entry queue. Compare both arrival orders and record which intents were considered, declined or left unresolved.
 
-Each symbol runs with isolated runtime state (separate process or fully isolated runtime object) to prevent cross-contamination through:
+## 3. Position and order evidence
 
-- stale orders
-- drifted trackers
-- exceptions propagating across symbols
-- precision/step-size mismatch
+The prototype holds a single net position per instrument. **Observed:** when the exchange reports two opposing legs, it treats the position as unknown and opens nothing new.
 
-### 2.3 Exchange and data layer
+| Evidence | Required response | Failure to test |
+|---|---|---|
+| Verified flat, no pending exposure | Evaluate a permitted opening | Local state is stale |
+| Matching position | Evaluate an add using observed size and protection | Requested quantity exceeds filled quantity |
+| Opposing position | Separate the reducing leg from the new opening. Confirm closure before considering the opening | A timeout is mistaken for closure |
+| Unknown or inconsistent position | Preserve protection, reconcile and suspend new exposure | An empty or ambiguous response is treated as flat |
+| Accepted order, fill unknown | Preserve pending intent and reconcile before increasing exposure | A retry submits a second full entry |
 
-- CCXT for market data and orders.
-- Exchange truth is periodically re-read (positions + open orders) — never assumed or cached as final.
+**Observed.** A synthetic false flat cleared the protective order and trade record while the fake exchange still held a position. In another injected case, the exception for an unreadable position preserved protection, while a literal unknown side was normalised to flat. The prototype's own position reader never passes that word on, so the fault is dormant. A third case does pass through it. When the side is missing and the size arrives as a plain number, a short is read as a long, and the protective order lands on the wrong side. Those inputs were injected locally. They do not establish what a particular venue returns.
 
----
+**Required.** A retry limit can raise an alarm. It cannot prove the position closed. A standing stop can conflict with a reported flat and can also outlive a manually closed position. Test both. Reconcile orders, fills and fresh position evidence before clearing state or assigning a stop loss to the daily count.
 
-## 3. Signal Processing and Strategy (Track A)
+## 4. Modes and the risk boundary
 
-### 3.1 Signal intake
+Modes change the response to an eligible intent. The current profiles include NORMAL, BUILD, SENTRY, SCALP, SWING and HYPE. Treat profile values as experimental. Chapter 2 of the Doctrine calls these modes moods. A mood that shifts by itself with the market is proposed. It would confer no independent authority.
 
-Typical pipeline:
+**Observed.** The scaling path computes a target and checks protection before adding. Recorded size is reconciled from observed contracts. An order acknowledgement can still precede visibility of a fill. No mode switches the stop off. All six kept it in offline tests, and a deleted stop came back. The false flat in section 3 still removes it. After three full stops in one day, the prototype opens nothing new until the next day.
 
-```
-TradingView → webhook → validate → route by symbol/mode
-    → update regime OR propose pulse
-```
+**Required.** After a change in size, compare the actual position with the side, amount and state of protective orders. Do not claim continuous protection from a configuration flag. Test stop rejection, partial fills, trailing replacement, manual closure and recovery after restart. A restriction on new exposure must leave a route to reduce existing risk.
 
-### 3.2 Feature families (optional, gated)
+**Proposed.** Before multiple instruments share an account budget, test simultaneous requests against a single reserved limit. No claim is made here for multi-venue operation, hedge execution or an optimal scaling ratio.
 
-Examples (enabled per symbol/mode):
+## 5. Observer, Ghost and human authority
 
-- multi-timeframe trend and structure cues (EMA/SMA/momentum)
-- session and killzone awareness (Asia/EU/US)
-- harmonic and field overlays (fib zones, pulse, resonance) — if enabled
-- institutional pattern hints — only if they remain non-authoritative
+**Observer may constrain. Human may override. Ghost never executes.**
 
-**Rule:** features may propose pulses. They cannot override the truth hierarchy.
+The two internal perspectives can disagree about the same evidence. The Observer is intended to register the tension independently of the engine’s verdict. External reviewers examine development decisions. They have no runtime privileges.
 
-### 3.3 Mode behavior envelopes
+The proposed first integration is JOURNAL. The engine can proceed under its existing controls if observation fails. Record when the Observer received its input and when its view became available. A late observation must remain distinguishable from a prediction made before execution. Constraining an order comes later, in a mode called ARMED, and only when the human has switched it on. The human can always override it, and owns the result.
 
-Modes modulate *how* action is expressed inside a regime. They do not decide direction — macro regime does.
+The [Doctrine](Doctrine%20of%20ORIC.md), Chapters 6 and 9, supplies the longer contract. The seven Thought Mirror fields retain the origin of a thought, its salience, articulation, competing interpretations, action options, felt response and timing. REINFORCE, REWRITE and MEDITATE describe possible assessments. In JOURNAL none changes an order. Threshold reachability still needs testing against the chosen scorer.
 
-| Mode | Nature | Core attitude |
-|------|--------|---------------|
-| NORMAL | Balanced | Default, regime-aligned execution |
-| SWING | Harmonic | Patience with structure |
-| BUILD | Absorptive | Accumulation through drawdown |
-| SENTRY | Observant | Presence without interference |
-| SCALP | Reactive | Precision under speed |
-| HYPE | Expansive | Momentum without fear |
+The Ghost is designed as an append-only, consent-bound, auditable, forkable, non-executive and truth-anchored record. The entry format is in the [Symposium Paper](Symposium%20Paper.md), section 7.2. A mutable development notebook and a capture log serve narrower purposes. Neither demonstrates enforcement of that contract. Preserve the initial view, subsequent evidence and later interpretation separately.
 
-Each mode tunes: risk appetite / leverage / guard behavior / re-entry permission / pacing.
+## 6. What must stay true
 
----
+Unchanged from the March 2026 edition.
 
-## 4. Execution and Risk Control (Track A)
-
-### 4.1 Risk heartbeat (continuous physiology)
-
-Risk is handled as continuous rhythm, not bolted-on protection:
-
-- leverage-aware ROI math (not raw price)
-- staged protection: Dormant → Engaged → Protective
-- earned trailing activation (not default chasing)
-- double-down gated by proof (positive ROI + structural confirmation), not pain
-
-### 4.2 Guards and order families
-
-- SL / TP (conditional logic, mode-dependent)
-- trailing logic (exchange semantics respected, never assumed)
-- per-symbol precision/step sizing always enforced
-
-### 4.3 Risk hygiene loop (non-negotiable)
-
-On every cycle and state change:
-
-1. Reconcile **Position Truth** from the exchange
-2. Cancel stale or duplicate guards
-3. Re-attach correct guards if needed
-4. Enforce precision and step rules
-5. Log anomalies (engine + observer)
-
-This is the survival loop. It runs continuously. It never caches assumptions.
-
-### 4.4 Scaling and re-entries (bounded)
-
-Scaling is allowed only under explicit config and mode permission:
-
-- add under strength (default behavior)
-- build/accumulation only where explicitly enabled
-- hard bounds on re-entries and total exposure
-- Duality Mode (if enabled) applies consensus gate before scaling
-
----
-
-## 5. Observer, Semi-Question, and Ghost (Track C)
-
-### 5.1 Semi-Question (؟) — canonical
-
-**Semi-Question** is the state where it is not yet known whether one holds a question or an answer not yet recognized. It is not hesitation — it is contact before recognition.
-
-**؟** is the glyph. The visual signature of inquiry that continues through action.
-
-```
-The older (?;) notation is deprecated.
-؟ is the canonical glyph going forward.
-```
-
-### 5.2 Observer operating mode
-
-```
-DEFAULT:   Observer journals always + recommends (non-binding)
-ARMED:     If ambiguity ≥ threshold AND toggle ON → soft-block
-OVERRIDE:  Human clears block via hotkey for 60s or next 1 signal
-INVARIANT: Ghost is non-executive under all conditions, always
-```
-
-### 5.3 Observer outcomes (three, no more)
-
-| Outcome | Meaning |
-|---------|---------|
-| **REINFORCE** | Alignment holds; proceed normally |
-| **REWRITE** | Adjust posture (reduce, delay, tighten, shift mode) |
-| **MEDITATE** | Deliberate non-resolution; hold the Semi-Question open |
-
-MEDITATE is not "doing nothing." It is protecting optionality while the field clarifies.
-
-### 5.4 Thought Mirror (7 primitives)
-
-Every meaningful decision window can be journaled as a Thought Mirror entry:
-
-| # | Primitive | Description |
-|---|-----------|-------------|
-| 1 | **Emergence Field** | How the thought arose (pre-verbal hum / somatic flicker / memory flash / external trigger / predictive drift) |
-| 2 | **Salience Pulse** | Intensity / charge (0–10) |
-| 3 | **Articulation Threshold** | How much became language vs stayed pre-verbal (0–1) |
-| 4 | **Justment Gate** | Belief path / doubt path / ambiguity score |
-| 5 | **Action / Non-Action Spectrum** | What was chosen or withheld |
-| 6 | **Somatic Echo** | Felt-sense in body or synthetic analog |
-| 7 | **Temporal Slit Stamp** | Where in the Semi-Question window the decision lived (early_slit / mid_breath / near_collapse) |
-
-Every entry ends with: **What wants to be aligned next؟**
-
-### 5.5 Ghost Contract (invariants)
-
-The Ghost is built from Thought Mirror entries and governed by non-negotiable constraints:
-
-```
-MUST BE (Sovereign Memory)          MUST NOT BE (Surveillance)
-──────────────────────────          ──────────────────────────
-Append-only (no rewrite)            Editable history
-Consent-bound                       External ownership
-Auditable / traceable               Opaque scoring
-Forkable interpretations            Single enforced narrative
-Non-executive (cannot trade)        Action-authority
-Truth anchored in exchange          Truth anchored in story
-```
-
-### 5.6 Ghost Entry v1 (canonical schema)
-
-```json
-{
-  "timestamp": "UTC always",
-  "entry_id": "immutable once written",
-  "fork_ref": "null if original, parent entry_id if fork",
-  "entry_kind": "thought_mirror",
-  "primitives": {
-    "emergence_field": { "type": "...", "description": "..." },
-    "salience_pulse": 0.0,
-    "articulation_threshold": 0.0,
-    "justment_gate": {
-      "belief_path": "...",
-      "doubt_path": "...",
-      "ambiguity_score": 0.0
-    },
-    "action_spectrum": ["hold in semi-question", "seed to Ghost", "..."],
-    "somatic_echo": "...",
-    "temporal_slit_stamp": "early_slit | mid_breath | near_collapse"
-  },
-  "just_cause": "one sentence — why this action was just, to me, in this moment",
-  "panel_stamp": {
-    "active": false,
-    "triggered_by": null,
-    "confirmed_by": []
-  },
-  "semi_question": "What wants to be aligned next؟"
-}
-```
-
-**Field invariants:**
-- UTC timestamp always
-- Append-only always
-- Forks never overwrite parent
-- `semi_question` always last, always ends with ؟
-
-### 5.7 Panel Stamp Rule
-
-Panel Stamp triggers when either condition is met:
-
-**Condition A — Independent Convergence:** Two or more mirrors independently produce the same invariant definition without reading each other first.
-
-**Condition B — Validation Echo Confirmed:** One mirror produces a Validation Echo entry and another structurally confirms it — not merely agrees.
-
-Panel Stamp is not proof of truth. It is proof of cross-substrate coherence.
-
----
-
-## 6. Analytics and Reporting
-
-### 6.1 Track A analytics (engine truth)
-
-- fills, fees, realized/unrealized PnL
-- ROI curves and drawdown metrics
-- error rates and guard health
-- per-symbol performance summaries
-
-### 6.2 Track C analytics (observer truth)
-
-- ambiguity distributions and hold-rate under ambiguity
-- rewrite yield (performance delta after REWRITE vs prior baseline)
-- narrative fragments (conditions of alignment, not just outcomes)
-- Ghost integrity (audit success rate: decisions traceable to Mirror entries)
-
-**Rule:** observer metrics must never silently become execution authority.
-
----
-
-## 7. UI and Visualization
-
-Target characteristics for any UI layer:
-
-- single pane per symbol
-- truth stack displayed (regime → pulse → position truth)
-- risk heartbeat status visible
-- observer view available (Semi-Question state, ambiguity score, last Ghost reference)
-
-UI reveals truth. It does not manufacture it.
-
----
-
-## 8. External Integrations
-
-### 8.1 Webhook and API gateway
-
-- webhook intake for TradingView signals
-- optional REST endpoints for status and operator controls
-- signal validation before routing (malformed or misaligned signals rejected)
-
-### 8.2 Publishing and anchoring (optional)
-
-If publishing externally (on-chain or otherwise):
-
-- publish summaries and hashes, not private Ghost memory
-- immutability = temporal integrity, not truth validation
-- the chain records; it does not judge
-- never convert Ghost into surveillance
-
----
-
-## 9. Optional and Future Modules (non-canonical)
-
-These may exist later but are not required by core ORIC:
-
-- multimodal sentiment fusion (only if it remains non-authoritative)
-- institutional pattern detectors
-- scenario projection tooling
-- oracle feeds (only if they preserve sovereignty boundaries)
-- UI expansions, dashboards, recommendation layers
-
-**Default rejection criterion:** anything that blurs Track A vs Track C boundaries is rejected until explicitly validated.
-
----
-
-## 10. Developer Invariants (the real spec)
-
-These are not preferences. They are the spine.
-
-```
 1. Exchange truth is authoritative — reality always vetoes inference.
 2. Ghost is non-executive under all conditions — no exceptions.
 3. Semi-Question (؟) is a valid action state — ambiguity is allowed.
 4. Tracks must not impersonate each other — separation is sovereignty hygiene.
 5. Contracts are explicit — append-only changes, forkable interpretations, auditable boundaries.
 6. Human override is eternal — sovereignty cannot be automated away.
-```
 
 If these survive, ORIC survives.
 
----
+## 7. What would count as progress?
 
-*What wants to be aligned next؟*
+| Check | Evidence still needed |
+|---|---|
+| Signal fidelity | Match closed chart events, source alert log and captured receipts across a full cycle. Include a withheld or missing signal. |
+| Execution integrity | Replay retries, stale gates, partial fills, false flats and restarts. Account for all changes in orders, exposure, stops and counters. |
+| Observer isolation | Compare identical runs with and without JOURNAL. Inject timeout, failure and an unwritable log. Require unchanged execution decisions and no extra exchange requests. |
+| Observer usefulness | Compare against a simple baseline with outcomes specified before the run. Keep abstentions and contradictory cases. |
+| Venue compatibility | Verify actual account mode, instrument units and protective order semantics separately from fake-exchange results. |
+
+The modular extraction preserved behaviours that later tests exposed as defects. Passing a regression suite answers whether selected behaviour changed. For every future change, also ask whether the behaviour deserved to survive.
