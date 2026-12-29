@@ -49,13 +49,15 @@ No signal does two jobs. **Reality overrides belief. Always.**
 
 ## Edition note
 
-The [March 2026 edition](https://github.com/FleaVirus/Oric/tree/3e5df63cac9b63dbfa10a35ab8b9535ce09662c2) describes a directional gate that supplies context only. A later clarification from Stefan matters when reading Chapter 1, the personal account and the earlier trading narrative.
+The [March 2026 edition](https://github.com/FleaVirus/Oric/tree/3e5df63cac9b63dbfa10a35ab8b9535ce09662c2) describes a directional gate that supplies context only. A later clarification from Stefan matters when reading the personal account and the earlier trading narrative. Chapter 1 of the Doctrine has been brought in line with it.
 
 **One alert can carry two signals.** The gate's alert first sets the direction. Then it is also an order. Every other activated timeframe sends its own order, as long as it agrees with the gate. No order has to wait for another one to confirm it. An order that reaches the engine is not yet a trade: the risk rules can refuse it, and the exchange still has to fill it.
 
 This distinction took time to recover. A developer trying to eliminate duplicate deliveries could easily discard two genuine signals that happened to share a timestamp. The test worth keeping is whether the revised rule preserves both orders while recognising a retransmission. Read the [technical overview](Oric%20Tech%20Overview.md) for the limits of the current implementation.
 
-The March texts also allow a mode to suppress its guards. Today no mode may switch off the stop. That is a rule, not a guarantee. The example at the top shows how it can still fail.
+The March edition also allowed a mode to suppress its guards. Today no mode may switch off the stop. That is a rule, not a guarantee. The example at the top shows how it can still fail.
+
+**What was confirmed can be taken back.** Knowledge is confirmed within the limits of the evidence available at the time. Subsequent evidence may revoke its authority without erasing its history. The Ghost still never rewrites an entry. A later entry takes back what an earlier one concluded, and both stay. Worded by Geri, from the panel, and approved by Stefan on 29 December 2026.
 
 ## Choose a way in
 

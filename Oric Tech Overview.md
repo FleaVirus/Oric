@@ -78,7 +78,7 @@ The proposed first integration is JOURNAL. The engine can proceed under its exis
 
 The [Doctrine](Doctrine%20of%20ORIC.md), Chapters 6 and 9, supplies the longer contract. The seven Thought Mirror fields retain the origin of a thought, its salience, articulation, competing interpretations, action options, felt response and timing. REINFORCE, REWRITE and MEDITATE describe possible assessments. In JOURNAL none changes an order. Threshold reachability still needs testing against the chosen scorer.
 
-The Ghost is designed as an append-only, consent-bound, auditable, forkable, non-executive and truth-anchored record. The entry format is in the [Symposium Paper](Symposium%20Paper.md), section 7.2. A mutable development notebook and a capture log serve narrower purposes. Neither demonstrates enforcement of that contract. Preserve the initial view, subsequent evidence and later interpretation separately.
+The Ghost is designed as an append-only, consent-bound, auditable, forkable, non-executive and truth-anchored record. The entry format is in the [Symposium Paper](Symposium%20Paper.md), section 7.2. A mutable development notebook and a capture log serve narrower purposes. Neither demonstrates enforcement of that contract. Preserve the initial view, subsequent evidence and later interpretation separately. When later evidence contradicts a confirmed result, append the correction and withdraw the result. Do not edit the earlier entry.
 
 ## 6. What must stay true
 
@@ -90,6 +90,10 @@ Unchanged from the March 2026 edition.
 4. Tracks must not impersonate each other — separation is sovereignty hygiene.
 5. Contracts are explicit — append-only changes, forkable interpretations, auditable boundaries.
 6. Human override is eternal — sovereignty cannot be automated away.
+
+Added in December 2026.
+
+7. Confirmed knowledge is revocable — new evidence can withdraw its authority, never its history.
 
 If these survive, ORIC survives.
 
