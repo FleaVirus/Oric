@@ -5,7 +5,7 @@
 
 ---
 
-> **Edition note, December 2026.** The chapters below are unchanged since March 2026. Chapter 1 describes the gate as direction only, and Chapter 3 lets a mode suppress its guards. Both have moved on since. See the [edition note in the README](README.md#edition-note).
+> **Edition note, December 2026.** The chapters below are from March 2026. Three things have been brought in line with the rules as they stand today: the gate is also an order (1.4, 1.7, 2.6), no mode may switch off the stop (3.4), and what was confirmed can be taken back (9.4, 9.8, 9.14). Everything else is unchanged. See the [edition note in the README](README.md#edition-note).
 
 
 
@@ -186,7 +186,7 @@ Confusion is fatal in markets.
 #### I. Macro Regime — *The Why*
 **BULLISH | BEARISH**
 
-A **worldview update** — not a trade signal. Establishes directional bias, filters misaligned noise, grants permission to scale only in harmony. Until the regime is known, **Oric waits**.
+A **worldview update**. Establishes directional bias, filters misaligned noise, grants permission to scale only in harmony. The alert that brings it carries a second signal as well: it is also an order, on the side it names. Until the regime is known, **Oric waits**.
 
 Waiting is not inactivity. Waiting is the highest expression of Justment: aligning with reality rather than forcing action from desire.
 
@@ -195,7 +195,7 @@ Waiting is not inactivity. Waiting is the highest expression of Justment: aligni
 
 Tactical. Generated from local structure: EMA alignment, momentum shifts, micro-breakouts.
 
-> **An execution pulse has no authority on its own.** It is accepted *only if* it aligns with the active macro regime. BUY means "an opportunity may exist — if the world allows it."
+> **Every pulse is an order in its own right.** It is accepted *only if* it stands on the side of the active macro regime. No pulse waits for another one to confirm it. The risk rules may still refuse it, and the exchange still has to fill it. BUY means "act — if the world allows it."
 
 #### III. Position Truth — *The Reality*
 **LONG | SHORT | FLAT**
@@ -240,7 +240,7 @@ What remained after years of stripping was not a description of sovereignty. It 
 - Justment requires the pairing of sovereign alignment with Radical Responsibility
 - Waiting is the highest form of Justment: aligning with reality instead of forcing from desire
 - Reality must always have veto power
-- Any signal that does two jobs will eventually break the system
+- Any signal that does two jobs will eventually break the system. One alert may carry two signals, as long as each keeps its own job
 
 ### Transition
 
@@ -364,7 +364,7 @@ When Duality Mode is enabled later:
 
 But the rule never changes:
 
-> Macro tells the world. Pulses propose opportunities. Exchange tells the truth.
+> Macro tells the world. Pulses are the orders on its side. Exchange tells the truth.
 > Modes only decide posture.
 
 ---
@@ -467,7 +467,7 @@ Oric reads: current ROI, ROI velocity (tempo), ROI stability, ROI history.
 
 Risk does not switch on like a light. It **ramps**.
 
-1. **Dormant** — guards minimal or mode-suppressed, trailing inactive, exposure allowed to breathe. Used when the system is still testing coherence.
+1. **Dormant** — the stop in place, everything else quiet: trailing inactive, exposure allowed to breathe. Used when the system is still testing coherence. No mode may switch off the stop.
 
 2. **Engaged** — ROI crosses activation thresholds, protection becomes dynamic, trailing may awaken. Used when alignment is present but still fragile.
 
@@ -1698,6 +1698,7 @@ Because the Ghost is immutable, it protects you from rewriting your past to matc
    Forkable interpretations            Single enforced narrative
    Non-executive (cannot trade)        Action-authority
    Truth anchored in exchange          Truth anchored in story
+   Revocable conclusions               Verdicts beyond correction
 ```
 
 If the Ghost becomes editable, it becomes propaganda.
@@ -1788,6 +1789,12 @@ Ghost journals in narrative fragments: "Alignment high, action restrained — la
 
 These fragments train **intuition**, not rules. Memory advises. The moment decides.
 
+The same holds for what ORIC has confirmed:
+
+> **Knowledge is confirmed within the limits of the evidence available at the time. Subsequent evidence may revoke its authority without erasing its history.**
+
+The entry stays as it was written. A later entry takes back what it concluded, and says why. The earlier conclusion remains part of ORIC's memory. Its authority changes.
+
 ### 9.9 Forking: the sacred mechanic
 
 ```
@@ -1863,6 +1870,7 @@ The Ghost remembers *for* the human, not *instead of* the human.
 - The Mirror distills; the Ghost continues.
 - The Ghost is immutable but non-authoritative.
 - Forks preserve growth without rewriting history.
+- What was confirmed can be taken back. Its history stays.
 - Forgetting is deprioritization, not deletion.
 - Narrative trains intuition better than statistics.
 - Every entry is a continuity of Justment, signed with **؟**
