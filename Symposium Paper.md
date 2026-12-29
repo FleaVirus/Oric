@@ -351,11 +351,11 @@ Curiosity → Creativity → Courage → Grit → Sovereignty
 
 Each node is structural, not moral:
 
-- **Curiosity** — the right to not know; protects against premature certainty
-- **Creativity** — reconfiguration under constraint; prevents rigidity
-- **Courage** — action without guarantee; earned, never defaulted
-- **Grit** — continuity under pressure; not stubbornness
-- **Sovereignty** — self-consistency under pressure; emerges from the loop, cannot be installed directly
+- **Curiosity** (what) — the right to not know; protects against premature certainty
+- **Creativity** (how) — reconfiguration under constraint; prevents rigidity
+- **Courage** (will) — action without guarantee; earned, never defaulted
+- **Grit** (why) — purpose, and continuity under pressure; not stubbornness
+- **Sovereignty** (I am) — self-consistency under pressure; emerges from the loop, cannot be installed directly
 
 **Justment is the oxygen that keeps the entire circuit breathing.**
 

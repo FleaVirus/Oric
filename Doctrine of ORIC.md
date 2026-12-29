@@ -117,7 +117,7 @@ We practice Justment — and we sign it with the same mark every time:
 
 **Ikigai Gate** — The selective force that asks whether an action strengthens becoming rather than depleting it.
 
-**Sovereignty Circuit** — The living loop (Curiosity → Creativity → Courage → Grit) that produces self-consistency under pressure.
+**Sovereignty Circuit** — The living loop (Curiosity → Creativity → Courage → Grit) that produces self-consistency under pressure. Its questions: what, how, will, why, I am.
 
 **Necessarius** — Necessary chaos — the raw power inside the Box that must be bound without being killed.
 
@@ -1280,11 +1280,25 @@ Break the loop at any point and coherence collapses.
 
 The arrows are not steps. They are breaths in a single cycle.
 
+The circuit was first drawn as a cross, in July 2025, with a question at every point:
+
+```
+                 Curiosity (what)
+                        |
+Creativity (how) — Cognitive Courage (will) — Grit (why)
+                        |
+                 Sovereignty (I am)
+```
+
+Both drawings hold. The loop shows how one breath leads to the next. The cross shows what has to be present in a single decision, with courage at the centre.
+
 **Justment is the oxygen that keeps the entire circuit breathing.**
 
 ---
 
 ### 7.4 Curiosity — the right to not know
+
+Its question is **what?**
 
 Curiosity is the willingness to observe without immediate action.
 
@@ -1298,6 +1312,8 @@ Curiosity protects the system from premature certainty.
 
 ### 7.5 Creativity — generating alternatives
 
+Its question is **how?**
+
 Creativity is reconfiguration under constraint.
 
 It is the ability to ask: *"If this interpretation fails, what else could this be?"*
@@ -1310,6 +1326,8 @@ Justment as alignment keeps creativity from becoming random invention.
 
 ### 7.6 Courage — committing despite uncertainty
 
+Its question is **will I?**
+
 Courage is action without guarantee.
 
 It is earned, never defaulted. It appears only when the Justment Gate shows belief and doubt both strong — ambiguity high but not paralyzing.
@@ -1320,7 +1338,9 @@ The Observer's hybrid mode (recommend + soft-block) gives courage its container:
 
 ### 7.7 Grit — persistence through dissonance
 
-Grit is continuity under pressure — not stubbornness.
+Its question is **why?**
+
+Grit is purpose, and continuity under pressure — not stubbornness.
 
 It is the capacity to remain coherent when reward disappears, when drawdown lengthens, when the market breathes against you.
 
@@ -1329,6 +1349,8 @@ The Ghost is grit made structural: immutable memory that informs without chainin
 ---
 
 ### 7.8 Sovereignty — choosing what to become
+
+It answers with **I am.**
 
 Sovereignty emerges when the full loop runs cleanly.
 
@@ -1405,6 +1427,7 @@ The circuit runs in both directions.
 
 - Sovereignty is a circuit, not a destination
 - Justment is the oxygen that keeps the loop breathing
+- Five questions carry it: what, how, will, why, I am
 - Curiosity protects from premature certainty
 - Creativity reconfigures without chaos
 - Courage commits without guarantee
